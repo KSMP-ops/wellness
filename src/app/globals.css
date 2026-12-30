@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --ivory: #FAF8F2;
+  --ivory-deep: #F3EFE7;
+  --sage: #879B83;
+  --sage-dark: #5F745B;
+  --sage-soft: #E9EFE7;
+  --forest: #263B32;
+  --forest-deep: #1B2B24;
+  --forest-muted: #43594F;
+  --beige: #EAE4D8;
+  --beige-dark: #D8CFC0;
+  --white: #FFFFFF;
+}
+
+@theme inline {
+  --color-ivory: var(--ivory);
+  --color-ivory-deep: var(--ivory-deep);
+  --color-sage: var(--sage);
+  --color-sage-dark: var(--sage-dark);
+  --color-sage-soft: var(--sage-soft);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-forest-muted: var(--forest-muted);
+  --color-beige: var(--beige);
+  --color-beige-dark: var(--beige-dark);
+  --color-surface: var(--white);
+
+  --color-background: var(--ivory);
+  --color-foreground: var(--forest);
+
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--ivory);
+  color: var(--forest);
+}
+
+body {
+  background-color: var(--ivory);
+  color: var(--forest);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-serif);
+}
+
+::selection {
+  background-color: rgba(135, 155, 131, 0.28);
+  color: var(--forest-deep);
+}
+
+/* Focus ring tailored to brand */
+:focus-visible {
+  outline: 2px solid var(--sage-dark);
+  outline-offset: 2px;
+}
+
+/* Subtle calm reveal */
+@keyframes calmFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-calm-in {
+  animation: calmFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--beige-dark);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sage);
+}
+
+/* Print stylesheet for Confirmation Receipt */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #263B32 !important;
+  }
+
+  .print-receipt-card {
+    border: 1px solid #EAE4D8 !important;
+    box-shadow: none !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+  }
+}
